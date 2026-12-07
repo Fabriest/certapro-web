@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+const services = [
+  ['Interiores', 'Acabados y preparación de superficies interiores.', 'residencial-interior'],
+  ['Exteriores y fachadas', 'Protección y renovación de superficies expuestas.', 'residencial-exterior'],
+  ['Mantenimiento de edificios', 'Trabajos planificados para inmuebles en operación.', 'comercial'],
+  ['Sistemas de impermeabilización', 'Protección de techos, terrazas y superficies expuestas a humedad.', 'impermeabilizacion'],
+  ['Acabados decorativos', 'Texturas y acabados que aportan personalidad a cada espacio.', 'acabados-decorativos'],
+  ['Señalización de estacionamientos', 'Líneas, flechas y marcas para estacionamientos y circulación.', 'senalizacion'],
+  ['Recubrimientos especializados', 'Soluciones técnicas definidas según los requerimientos del proyecto.', ''],
+];
+---
+<Base title="Servicios de pintura | CertaPro Painters® Guatemala" description="Evaluamos las condiciones y características de las superficies para definir los trabajos apropiados.">
+  <section class="section">
+    <div class="wrap">
+      <p class="kicker">SERVICIOS</p>
+      <h1>La solución adecuada para cada superficie.</h1>
+      <p>Cada inmueble plantea necesidades distintas. Evaluamos las condiciones y características de las superficies para definir los trabajos apropiados.</p>
+      <div class="grid4">
+        {services.map(([t, d, img]) => <article class="card">{img && <Photo name={img} illustrative={img !== 'senalizacion'} />}<div class="body"><h3>{t}</h3><p>{d}</p></div></article>)}
+      </div>
+      <p></p>
+      <a class="btn primary" href="/cotizar/">Solicitar cotización</a>
+    </div>
+  </section>
+</Base>

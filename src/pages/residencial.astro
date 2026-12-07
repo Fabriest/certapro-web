@@ -1,0 +1,61 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+const faq = [
+  ['¿Cómo se define el alcance del trabajo?', 'Revisamos el espacio, evaluamos el estado de las superficies y te enviamos una propuesta con el alcance claro.'],
+  ['¿Cuidan los muebles y las áreas de la casa?', 'Protegemos pisos, mobiliario y áreas que no se intervienen, según el alcance acordado, y revisamos los trabajos antes de la entrega.'],
+  ['¿Cómo solicito una cotización?', 'Completa el formulario o escríbenos por WhatsApp al 8000-1917 y coordinamos contigo.'],
+];
+---
+<Base title="Pintura residencial en Guatemala | CertaPro Painters®" description="Renovamos interiores y exteriores cuidando tanto el resultado como los espacios donde transcurre tu vida.">
+
+  <section class="page-hero">
+    <Photo name="residencial-exterior" class="bg" label="[Foto de portada residencial: pendiente]" />
+    <div class="wrap copy">
+      <p class="kicker">PINTURA RESIDENCIAL</p>
+      <h1>Tu hogar merece lo mejor.</h1>
+      <p>Renovamos interiores y exteriores cuidando tanto el resultado como los espacios donde transcurre tu vida.</p>
+      <p>Un servicio bien organizado, atención a los detalles y comunicación clara para que puedas disfrutar la transformación de tu hogar.</p>
+      <a class="btn primary" href="/cotizar/?segmento=residencial">Cotizar pintura residencial</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <div>
+        <p class="kicker">ASÍ CUIDAMOS TU HOGAR</p>
+        <h2>Más tranquilidad durante cada etapa.</h2>
+      </div>
+      <div>
+        <p>Evaluamos superficies y necesidades; protegemos áreas y mobiliario según alcance; preparamos correctamente; aplicamos; revisamos los trabajos antes de la entrega.</p>
+        <a class="btn" href="/nuestro-proceso/">Conoce nuestro proceso</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section mist">
+    <div class="wrap">
+      <h2>Interiores y exteriores</h2>
+      <div class="grid2">
+        <article class="card"><Photo name="residencial-interior" label="[Foto interiores]" illustrative /><div class="body"><h3>Pintura de interiores</h3><p>Renovación de paredes, techos y acabados interiores, con protección del mobiliario y de las áreas que no se intervienen.</p></div></article>
+        <article class="card"><Photo name="residencial-exterior" label="[Foto exteriores]" illustrative /><div class="body"><h3>Pintura de exteriores</h3><p>Pintura y protección de fachadas, muros y superficies expuestas al sol y la lluvia.</p></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section mist">
+    <div class="wrap faq">
+      <h2>Preguntas frecuentes</h2>
+      {faq.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
+    </div>
+  </section>
+
+  <section class="section dark">
+    <div class="wrap">
+      <h2>Hablemos de tu hogar.</h2>
+      <p>Cuéntanos qué espacios quieres renovar y coordinamos una visita para evaluarlos.</p>
+      <a class="btn primary" href="/cotizar/?segmento=residencial">Cotizar pintura residencial</a>
+    </div>
+  </section>
+
+</Base>

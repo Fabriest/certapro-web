@@ -1,0 +1,101 @@
+---
+import '../styles/global.css';
+import Analytics from '../components/Analytics.astro';
+const {
+  title = 'CertaPro Painters® Guatemala',
+  description = 'Soluciones profesionales de pintura para hogares, empresas y proyectos inmobiliarios en Guatemala.',
+} = Astro.props;
+// Quitar la franja de demostración al publicar la versión final
+const DEMO = true;
+const url = new URL(Astro.url.pathname, Astro.site).href;
+// Datos estructurados solo en la Home. PLACEHOLDER: añadir address y logo cuando sean reales y verificados
+const ld = Astro.url.pathname === '/' ? {
+  '@context': 'https://schema.org',
+  '@type': 'HousePainter',
+  name: 'CertaPro Painters® Guatemala',
+  url,
+  description,
+  telephone: '+502-8000-1917',
+  email: 'ventas@certaproguatemala.com',
+  areaServed: 'Guatemala',
+} : null;
+---
+<!doctype html>
+<html lang="es-GT">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <link rel="canonical" href={url} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#1f1f1f" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_GT" />
+    <meta property="og:site_name" content="CertaPro Painters® Guatemala" />
+    <meta property="og:url" content={url} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {/* PLACEHOLDER: añadir og:image (1200x630) con una foto real autorizada */}
+    {ld && <script type="application/ld+json" set:html={JSON.stringify(ld)} />}
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Saltar al contenido</a>
+    {DEMO && <div class="demo">Versión de demostración · Textos e imágenes de ejemplo, sujetos a cambios</div>}
+    <header class="top">
+      <div class="wrap bar">
+        <a class="logo" href="/" aria-label="CertaPro Painters Guatemala, inicio">
+          <!-- PLACEHOLDER: reemplazar por el SVG oficial de la franquicia -->
+          CertaPro Painters<sup>®</sup>
+        </a>
+        <nav aria-label="Principal">
+          <a href="/residencial/">Residencial</a>
+          <span class="has-sub">
+            <a href="/comercial/">Comercial</a>
+            <span class="sub"><a href="/comercial/nueva-construccion/">Nueva construcción</a></span>
+          </span>
+          <a href="/proyectos/">Proyectos</a>
+          <a href="/nosotros/">Nosotros</a>
+          <a href="/contacto/">Contacto</a>
+        </nav>
+        <a class="btn primary cta" href="/cotizar/">Solicitar cotización</a>
+      </div>
+    </header>
+
+    <main id="main"><slot /></main>
+
+    <footer class="foot">
+      <div class="wrap">
+        <p><strong>CertaPro Painters® Guatemala</strong></p>
+        <p>Tel. y WhatsApp: <a href="tel:+50280001917">8000-1917</a> · <a href="mailto:ventas@certaproguatemala.com">ventas@certaproguatemala.com</a></p>
+        <p>Lunes a viernes, 8:00 a. m. a 5:00 p. m. · Cobertura: toda Guatemala · <a href="/privacidad/">Aviso de privacidad</a>{import.meta.env.PUBLIC_GTM_ID && <> · <button type="button" id="cookie-prefs" class="linklike">Preferencias de cookies</button></>}</p>
+      </div>
+    </footer>
+    <Analytics />
+  </body>
+</html>
+
+<style>
+  .demo{background:var(--brand);color:var(--ink);font-size:.8rem;font-weight:600;text-align:center;padding:.4rem 1rem}
+  .linklike{background:none;border:0;color:inherit;text-decoration:underline;font:inherit;cursor:pointer;padding:0}
+  .skip{position:absolute;left:-9999px}
+  .skip:focus{left:1rem;top:1rem;z-index:50;background:var(--brand);padding:.5rem 1rem;font-weight:700}
+  .top{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+  .bar{display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap;padding-block:.75rem}
+  .logo{font:800 1.25rem var(--font-display);text-decoration:none;margin-right:auto}
+  .logo small{font-weight:700;color:#6b6a66}
+  nav{display:flex;gap:1.25rem;align-items:center;overflow-x:auto}
+  nav a{text-decoration:none;font-weight:600;white-space:nowrap}
+  nav a:hover{text-decoration:underline;text-decoration-color:var(--brand);text-decoration-thickness:3px}
+  .cta{margin:0}
+  .has-sub{position:relative}
+  .sub{display:none;position:absolute;top:100%;left:0;background:#fff;border:1px solid var(--line);padding:.75rem 1rem}
+  .has-sub:hover .sub,.has-sub:focus-within .sub{display:block}
+  .foot{background:var(--ink);color:#fff;padding:3rem 0}
+  .foot p{margin:0 0 .5rem}
+  @media (max-width:900px){nav{order:3;width:100%}.sub{display:none!important}.bar{gap:.5rem 1rem;padding-block:.5rem}.logo{font-size:1.05rem}.cta{font-size:.72rem}}
+</style>

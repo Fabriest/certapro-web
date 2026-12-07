@@ -1,0 +1,62 @@
+---
+// Se activa solo si existe PUBLIC_GTM_ID en el archivo .env
+const id = import.meta.env.PUBLIC_GTM_ID;
+---
+{id && (
+  <>
+    <div id="consent" class="consent-bar" role="region" aria-label="Preferencias de cookies" hidden>
+      <p>Usamos cookies para medir el uso del sitio y mejorar tu experiencia. Puedes aceptarlas o rechazarlas. Más información en el <a href="/privacidad/">aviso de privacidad</a>.</p>
+      <div>
+        <button type="button" class="btn primary" id="consent-yes">Aceptar</button>
+        <button type="button" class="btn" id="consent-no">Rechazar</button>
+      </div>
+    </div>
+    <noscript><iframe src={`https://www.googletagmanager.com/ns.html?id=${id}`} height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <script is:inline define:vars={{ id }}>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      var KEY = 'cp_consent';
+      var st = function (v) { return { analytics_storage: v, ad_storage: v, ad_user_data: v, ad_personalization: v }; };
+      var saved = null;
+      try { saved = localStorage.getItem(KEY); } catch (e) {}
+      // Por defecto todo denegado; GTM respeta este estado
+      gtag('consent', 'default', st('denied'));
+      if (saved === 'granted' || saved === 'denied') gtag('consent', 'update', st(saved));
+      dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtm.js?id=' + id;
+      document.head.appendChild(s);
+
+      var bar = document.getElementById('consent');
+      if (!saved) bar.hidden = false;
+      function choose(v) {
+        try { localStorage.setItem(KEY, v); } catch (e) {}
+        gtag('consent', 'update', st(v));
+        bar.hidden = true;
+      }
+      document.getElementById('consent-yes').addEventListener('click', function () { choose('granted'); });
+      document.getElementById('consent-no').addEventListener('click', function () { choose('denied'); });
+      var prefs = document.getElementById('cookie-prefs');
+      if (prefs) prefs.addEventListener('click', function () { bar.hidden = false; });
+
+      // Eventos de clic
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest('a');
+        if (!a) return;
+        var h = a.getAttribute('href') || '';
+        if (h.indexOf('wa.me') > -1) dataLayer.push({ event: 'whatsapp_click' });
+        else if (h.indexOf('tel:') === 0) dataLayer.push({ event: 'phone_click' });
+        else if (h.indexOf('/cotizar') === 0) dataLayer.push({ event: 'cta_quote_click', page: location.pathname });
+      });
+    </script>
+  </>
+)}
+
+<style>
+  .consent-bar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--ink);color:#fff;padding:1rem 1.25rem;display:flex;gap:1rem;align-items:center;justify-content:space-between;flex-wrap:wrap}
+  .consent-bar[hidden]{display:none}
+  .consent-bar p{margin:0;max-width:60ch;font-size:.95rem}
+  .consent-bar .btn{margin:0 .5rem 0 0;border-color:#fff;color:#fff}
+  .consent-bar .btn.primary{border-color:var(--brand);color:var(--ink)}
+</style>

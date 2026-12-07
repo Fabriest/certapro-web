@@ -1,0 +1,143 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+
+const divisions = [
+  ['Residencial', 'Tu hogar merece lo mejor.', 'Renovación y cuidado de tus espacios.', '/residencial/', 'residencial-exterior'],
+  ['Comercial', 'Tu propiedad, en buenas manos.', 'Pintura de edificios y comercios, impermeabilización y señalización de estacionamientos.', '/comercial/', 'comercial'],
+  ['Nueva construcción', 'La coordinación hace la diferencia.', 'Programación de frentes y protección de acabados.', '/comercial/nueva-construccion/', 'bosco23'],
+];
+const why = ['Evaluación técnica', 'Planificación', 'Protección de espacios', 'Preparación de superficies', 'Supervisión'];
+const steps = ['Escuchamos', 'Evaluamos', 'Proponemos', 'Ejecutamos', 'Revisamos y entregamos'];
+const specialized = [
+  ['Sistemas de impermeabilización', 'Protección de techos, terrazas y superficies expuestas a humedad.', 'impermeabilizacion'],
+  ['Acabados decorativos', 'Texturas y acabados que aportan personalidad a cada espacio.', 'acabados-decorativos'],
+  ['Señalización de estacionamientos', 'Líneas, flechas y marcas para estacionamientos y circulación.', 'senalizacion'],
+  ['Recubrimientos especializados', 'Soluciones técnicas definidas según los requerimientos del proyecto.'],
+];
+---
+<Base title="CertaPro Painters® Guatemala | Pintamos espacios. Creamos confianza.">
+
+  <!-- PLACEHOLDER: reemplazar por la foto/video aprobado. Titulares siempre como HTML -->
+  <section class="hero">
+    <Photo name="portada" class="hero-media" label="[Foto de portada: pendiente]" eager />
+    <div class="wrap hero-copy">
+      <p class="kicker">CertaPro Painters® Guatemala</p>
+      <h1>Pintamos espacios.<br />Creamos confianza.</h1>
+      <p>Pintura profesional en Guatemala desde 1998. Soluciones para hogares, empresas y proyectos inmobiliarios.</p>
+      <a class="btn" href="/cotizar/">Solicitar cotización</a>
+      <a class="btn" href="/servicios/">Conocer nuestros servicios</a>
+    </div>
+  </section>
+
+  <section class="section mist">
+    <div class="wrap">
+      <p class="kicker">Soluciones para cada espacio</p>
+      <h2>El mismo compromiso en cada proyecto.</h2>
+      <div class="grid4">
+        {divisions.map(([k, t, d, href, img]) => (
+          <article class="card"><Photo name={img} label="[Foto]" illustrative={img !== 'bosco23'} /><div class="body"><p class="kicker">{k}</p><h3>{t}</h3><p>{d}</p><a class="btn" href={href}>Explorar servicios</a></div></article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section dark">
+    <div class="wrap">
+      <p class="kicker">Nueva construcción</p>
+      <h2>Cuidamos lo que otros ya construyeron.</h2>
+      <p>Nos integramos a la programación de obra: coordinación por etapas, protección de acabados existentes y supervisión del trabajo.</p>
+      <p class="tags">Planificación · Protección · Ejecución por etapas · Control</p>
+      <a class="btn" href="/comercial/nueva-construccion/">Conocer esta especialidad</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <p class="kicker">¿Por qué CertaPro?</p>
+      <h2>Un gran acabado comienza mucho antes de pintar.</h2>
+      <ul class="inline slash">{why.map((w) => <li>{w}</li>)}</ul>
+    </div>
+  </section>
+
+  <section class="section mist">
+    <div class="wrap">
+      <p class="kicker">Nuestro proceso</p>
+      <h2>Un proceso claro, de principio a fin.</h2>
+      <ol class="inline flow">{steps.map((s, i) => <li><span>0{i + 1}</span> {s}</li>)}</ol>
+    </div>
+  </section>
+
+  <!-- PLACEHOLDER: fotos aprobadas. La Herradura aún no tiene fotografía publicable -->
+  <section class="section">
+    <div class="wrap">
+      <p class="kicker">Proyectos destacados</p>
+      <h2>Experiencia desde 1998. Obras que hablan por nosotros.</h2>
+      <div class="grid4">
+        <article class="card"><Photo name="bosco23" label="[Foto Bosco 23 Avenida: pendiente]" alt="Edificio Bosco 23 Avenida" /><div class="body"><h3>Bosco 23 Avenida</h3><p>Proyecto ejecutado por CertaPro desde su origen.</p></div></article>
+        <article class="card"><div class="body"><h3>Edificio La Herradura</h3><p>Proyecto ejecutado desde su origen. Sin fotografía disponible para publicación.</p></div></article>
+      </div>
+      <a class="btn" href="/proyectos/">Ver proyectos</a>
+    </div>
+  </section>
+
+  <section class="section mist">
+    <div class="wrap">
+      <p class="kicker red">Nosotros · Desde 1998</p>
+      <h2>Experiencia internacional. Confianza local desde 1998.</h2>
+      <p>En CertaPro Painters Guatemala ofrecemos soluciones profesionales de pintura y acabados para hogares, empresas y desarrolladores inmobiliarios. Combinamos el respaldo de una marca internacional con conocimiento local, planificación, protección de espacios y atención a cada detalle.</p>
+      <p>Nuestro propósito es ofrecer mucho más que un buen acabado: una experiencia profesional, organizada y confiable, desde el primer contacto hasta la entrega.</p>
+      <Photo name="equipo" class="small" label="[Foto del equipo: pendiente]" alt="Equipo de CertaPro Guatemala" />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <p class="kicker red">Servicios especializados</p>
+      <h2>Soluciones que van más allá de la pintura.</h2>
+      <div class="grid4">
+        {specialized.map(([t, d, img]) => <article class="card">{img && <Photo name={img} label="[Foto]" illustrative={img !== 'senalizacion'} />}<div class="body"><h3>{t}</h3><p>{d}</p></div></article>)}
+      </div>
+    </div>
+  </section>
+
+  <!-- Garantía tal como figura en el diseño; confirmar texto final con el cliente -->
+  <section class="section dark">
+    <div class="wrap">
+      <p class="kicker">Respaldo CertaPro Guatemala</p>
+      <h2>Garantía de 2 años por escrito.</h2>
+      <p>Respaldamos nuestros trabajos conforme a las condiciones y alcances de la garantía aplicable a cada servicio contratado.</p>
+    </div>
+  </section>
+
+  <section class="section dark closing">
+    <div class="wrap">
+      <p class="kicker">Hablemos de tu proyecto</p>
+      <h2>El siguiente paso comienza con una conversación.</h2>
+      <p>Tel. y WhatsApp: <a href="tel:+50280001917">8000-1917</a> · <a href="mailto:ventas@certaproguatemala.com">ventas@certaproguatemala.com</a></p>
+      <p><small>Atención: lunes a viernes, 8:00 a. m. a 5:00 p. m. · Cobertura: toda Guatemala</small></p>
+      <a class="btn" href="/cotizar/">Solicitar cotización</a>
+      <a class="btn" href="https://wa.me/50280001917">WhatsApp</a>
+    </div>
+  </section>
+
+</Base>
+
+<style>
+  .hero{position:relative;min-height:80vh;display:grid;align-items:end;color:#fff;background:var(--ink)}
+  .hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to top,rgba(37,43,49,.9),rgba(37,43,49,.15))}
+  .hero :global(.hero-media){position:absolute;inset:0;min-height:0}
+  .hero :global(.hero-media img){height:100%;aspect-ratio:auto}
+  .hero :global(.ph.hero-media){opacity:.45}
+  .hero-copy{position:relative;z-index:2;padding-block:4rem;width:100%}
+  .hero .kicker{color:var(--brand)}
+  .hero-copy h1{max-width:14ch}
+  .inline{list-style:none;padding:0;margin:1.5rem 0 0;display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;font-weight:500}
+  .slash li:not(:last-child)::after{content:"/";margin-left:1.25rem;color:#8a8e93}
+  .flow{font-weight:700}
+  .flow li:not(:last-child)::after{content:"\2192";margin-left:1.25rem;font-weight:400}
+  .flow span{margin-right:.25rem}
+  .tags{font-weight:700;color:var(--brand);text-transform:uppercase;font-size:.85rem;letter-spacing:.05em}
+  .note{font-size:.85rem;color:#5b5f64;margin-top:1rem}
+  .closing a:not(.btn){color:#fff}
+</style>

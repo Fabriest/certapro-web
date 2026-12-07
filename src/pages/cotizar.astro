@@ -1,0 +1,178 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Solicitar cotización | CertaPro Painters® Guatemala" description="Cuéntanos sobre tu proyecto de pintura residencial, comercial o de nueva construcción en Guatemala.">
+  <section class="section">
+    <div class="wrap narrow">
+      <h1>Solicitar cotización</h1>
+      <p>Cuéntanos sobre tu proyecto. Revisaremos la información y nos pondremos en contacto contigo. No damos precios automáticos en línea.</p>
+
+      <form id="quote">
+        <div class="field">
+          <label for="segmento">Tipo de proyecto</label>
+          <select id="segmento" name="segmento" required>
+            <option value="residencial">Residencial</option>
+            <option value="comercial">Comercial</option>
+            <option value="nueva-construccion">Nueva construcción</option>
+          </select>
+        </div>
+
+        <!-- Antispam: los humanos no ven este campo -->
+        <div class="hp" aria-hidden="true">
+          <label>Sitio web <input type="text" name="sitio_web" tabindex="-1" autocomplete="off" /></label>
+        </div>
+
+        <fieldset data-seg="residencial">
+          <legend>Tu hogar</legend>
+          <div class="field"><label for="r_espacio">Tipo de espacio</label>
+            <select id="r_espacio" name="tipo_espacio" required>
+              <option value="">Selecciona</option><option>Casa</option><option>Apartamento</option><option>Otro</option>
+            </select></div>
+          <div class="field"><label for="r_alcance">¿Qué quieres pintar?</label>
+            <select id="r_alcance" name="alcance" required>
+              <option value="">Selecciona</option><option>Interiores</option><option>Exteriores</option><option>Ambos</option>
+            </select></div>
+          <div class="field"><label for="r_area">Área aproximada (opcional)</label><input id="r_area" name="area_aproximada" /></div>
+          <div class="field"><label for="r_fecha">Fecha deseada</label><input id="r_fecha" name="fecha_deseada" type="date" /></div>
+          <div class="field"><label for="r_foto">Fotografía (opcional)</label><input id="r_foto" name="fotografia" type="file" accept="image/*" /></div>
+        </fieldset>
+
+        <fieldset data-seg="comercial" hidden disabled>
+          <legend>Tu inmueble</legend>
+          <div class="field"><label for="c_empresa">Empresa</label><input id="c_empresa" name="empresa" required /></div>
+          <div class="field"><label for="c_cargo">Cargo</label><input id="c_cargo" name="cargo" required /></div>
+          <div class="field"><label for="c_tipo">Tipo de inmueble</label><input id="c_tipo" name="tipo_inmueble" required placeholder="Oficina, hotel, comercio, edificio…" /></div>
+          <div class="field"><label for="c_op">¿El inmueble está en operación?</label>
+            <select id="c_op" name="en_operacion" required><option value="">Selecciona</option><option>Sí</option><option>No</option></select></div>
+          <div class="field"><label for="c_horarios">Horarios o restricciones</label><textarea id="c_horarios" name="horarios_restricciones" rows="2"></textarea></div>
+          <div class="field"><label for="c_alcance">Alcance</label><textarea id="c_alcance" name="alcance" rows="3" required></textarea></div>
+          <div class="field"><label for="c_fecha">Fecha estimada</label><input id="c_fecha" name="fecha_estimada" type="date" /></div>
+        </fieldset>
+
+        <fieldset data-seg="nueva-construccion" hidden disabled>
+          <legend>Tu obra</legend>
+          <div class="field"><label for="n_empresa">Empresa</label><input id="n_empresa" name="empresa" required /></div>
+          <div class="field"><label for="n_cargo">Cargo</label><input id="n_cargo" name="cargo" required /></div>
+          <div class="field"><label for="n_tipo">Tipo de proyecto</label><input id="n_tipo" name="tipo_proyecto" required placeholder="Edificio, residencial, mixto…" /></div>
+          <div class="field"><label for="n_etapa">Etapa de obra</label><input id="n_etapa" name="etapa_obra" required /></div>
+          <div class="field"><label for="n_niveles">Niveles o áreas</label><input id="n_niveles" name="niveles_areas" /></div>
+          <div class="field"><label for="n_inicio">Inicio estimado</label><input id="n_inicio" name="inicio_estimado" type="date" /></div>
+          <div class="field"><label for="n_planos">Planos o especificaciones (opcional)</label><input id="n_planos" name="planos" type="file" /></div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Tus datos de contacto</legend>
+          <div class="field"><label for="nombre">Nombre</label><input id="nombre" name="nombre" autocomplete="name" required /></div>
+          <div class="field"><label for="telefono">Teléfono o WhatsApp</label>
+            <input id="telefono" name="telefono" type="tel" autocomplete="tel" required pattern="[0-9+\s\-]{8,}" title="Escribe un número de al menos 8 dígitos" /></div>
+          <div class="field"><label for="correo">Correo (opcional)</label><input id="correo" name="correo" type="email" autocomplete="email" /></div>
+          <div class="field"><label for="ubicacion">Ubicación del proyecto</label><input id="ubicacion" name="ubicacion" required placeholder="Zona, municipio o departamento" /></div>
+          <div class="field"><label for="tipo_solicitud">Tipo de solicitud</label>
+            <!-- PLACEHOLDER: validar opciones con dirección comercial -->
+            <select id="tipo_solicitud" name="tipo_solicitud" required>
+              <option value="">Selecciona</option><option>Cotización</option><option>Visita de evaluación</option><option>Consulta</option>
+            </select></div>
+          <div class="field"><label for="detalle">Cuéntanos más</label><textarea id="detalle" name="detalle" rows="4" required></textarea></div>
+        </fieldset>
+
+        <p class="consent">
+          <label><input type="checkbox" name="consentimiento" required />
+          Acepto el tratamiento de mis datos según el <a href="/privacidad/">aviso de privacidad</a>.</label>
+        </p>
+
+        <button class="btn primary" type="submit" id="send">Enviar solicitud</button>
+        <p id="status" role="status" aria-live="polite" tabindex="-1"></p>
+      </form>
+
+      <div id="ok" hidden tabindex="-1">
+        <h2>Recibimos tu solicitud.</h2>
+        <p>Gracias por contarnos sobre tu proyecto. Nuestro equipo revisará la información y se pondrá en contacto contigo.</p>
+        <a class="btn" href="/">Volver al inicio</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .narrow{max-width:720px}
+  .field{display:grid;gap:.35rem;margin-bottom:1rem}
+  label{font-weight:600}
+  input,select,textarea{font:inherit;padding:.7rem;border:1.5px solid #8a8883;background:#fff;width:100%}
+  input[type="checkbox"]{width:auto;margin-right:.5rem}
+  fieldset{border:0;padding:0;margin:0 0 1.5rem}
+  legend{font:700 1.35rem var(--font-display);margin-bottom:1rem;padding:0}
+  .consent label{font-weight:400}
+  .hp{position:absolute;left:-9999px}
+  #status{margin-top:1rem;font-weight:600}
+  #status.err{color:#a4161a}
+</style>
+
+<script>
+  const form = document.getElementById('quote');
+  const seg = form.elements['segmento'];
+  const btn = document.getElementById('send');
+  const status = document.getElementById('status');
+  const ok = document.getElementById('ok');
+  const endpoint = import.meta.env.PUBLIC_QUOTE_ENDPOINT; // PLACEHOLDER: CRM / correo aprobado
+
+  function sync() {
+    form.querySelectorAll('fieldset[data-seg]').forEach((f) => {
+      const on = f.dataset.seg === seg.value;
+      f.hidden = !on;
+      f.disabled = !on; // un fieldset deshabilitado no se valida ni se envía
+    });
+  }
+  const q = new URLSearchParams(location.search);
+  const s = q.get('segmento');
+  if (s && [...seg.options].some((o) => o.value === s)) seg.value = s;
+  sync();
+  seg.addEventListener('change', () => {
+    sync();
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: 'quote_segment_change', segmento: seg.value });
+  });
+
+  // UTM y origen
+  ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'].forEach((k) => {
+    const i = document.createElement('input');
+    i.type = 'hidden'; i.name = k; i.value = q.get(k) || '';
+    form.appendChild(i);
+  });
+
+  function done() {
+    form.hidden = true;
+    ok.hidden = false;
+    ok.focus();
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (form.elements['sitio_web'].value) return done(); // bot: se finge éxito
+    btn.disabled = true;
+    status.className = '';
+    status.textContent = 'Enviando…';
+    const data = new FormData(form);
+    data.delete('sitio_web');
+    data.set('enviado_en', new Date().toISOString());
+    data.set('pagina_origen', location.href);
+    data.set('referrer', document.referrer);
+    try {
+      if (!endpoint) {
+        if (!import.meta.env.DEV) throw new Error('Endpoint no configurado');
+        console.log('Solicitud (modo desarrollo):', Object.fromEntries(data));
+      } else {
+        const r = await fetch(endpoint, { method: 'POST', body: data });
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+      }
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ event: 'quote_submit', segmento: seg.value });
+      done();
+    } catch (err) {
+      console.error('Error al enviar la solicitud', err);
+      status.className = 'err';
+      status.textContent = 'No pudimos enviar tu solicitud. Tus datos siguen aquí: intenta de nuevo o escríbenos por WhatsApp (8000-1917).';
+      status.focus();
+      btn.disabled = false;
+    }
+  });
+</script>

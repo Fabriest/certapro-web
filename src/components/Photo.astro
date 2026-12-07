@@ -1,0 +1,14 @@
+---
+import fs from 'node:fs';
+// Muestra la foto si existe en public/img/<name>.webp|jpg|jpeg|png; si no, el placeholder.
+const { name, label = '[Foto pendiente]', alt = '', illustrative = false, eager = false, class: cls = '' } = Astro.props;
+const ext = ['webp', 'jpg', 'jpeg', 'png'].find((e) => fs.existsSync(`public/img/${name}.${e}`));
+---
+{ext ? (
+  <figure class:list={['photo', cls]}>
+    <img src={`/img/${name}.${ext}`} alt={alt} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} decoding="async" />
+    {illustrative && <figcaption>Imagen ilustrativa</figcaption>}
+  </figure>
+) : (
+  <div class:list={['ph', cls]}>{label}</div>
+)}

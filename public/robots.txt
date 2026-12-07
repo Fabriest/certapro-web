@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# PLACEHOLDER: usar el dominio real
+Sitemap: https://certapro.example/sitemap-index.xml

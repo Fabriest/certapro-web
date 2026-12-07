@@ -1,0 +1,77 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+const modules = [
+  ['Edificios en operación', 'Trabajos planificados alrededor de la actividad del inmueble.'],
+  ['Oficinas y comercios', 'Pintura de áreas de trabajo, fachadas y espacios de atención al público.'],
+  ['Hoteles', 'Renovación de áreas comunes, habitaciones y exteriores con planificación por zonas.'],
+  ['Mantenimiento', 'Intervenciones periódicas para conservar la imagen del inmueble.'],
+  ['Recubrimientos especializados', 'Soluciones técnicas definidas según los requerimientos del proyecto.'],
+];
+---
+<Base title="Pintura comercial en Guatemala | CertaPro Painters®" description="Pintura para edificios, oficinas, hoteles, comercios e instalaciones empresariales en Guatemala.">
+
+  <section class="page-hero">
+    <Photo name="comercial" class="bg" label="[Foto de portada comercial: pendiente]" />
+    <div class="wrap copy">
+      <p class="kicker">PINTURA COMERCIAL</p>
+      <h1>Tu propiedad, en buenas manos.</h1>
+      <p>La imagen y conservación de un inmueble forman parte de su valor. Atendemos edificios, oficinas, hoteles, comercios e instalaciones empresariales con atención a las condiciones técnicas y operativas.</p>
+      <a class="btn primary" href="/cotizar/?segmento=comercial">Cotizar proyecto comercial</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <div>
+        <p class="kicker">MANTENIMIENTO Y OPERACIÓN</p>
+        <h2>Planificamos para trabajar alrededor de tu operación.</h2>
+      </div>
+      <div>
+        <p>Organizamos actividades y áreas de intervención considerando horarios, accesos, circulación y las necesidades del inmueble. Buscamos reducir interferencias de acuerdo con el alcance y las condiciones del proyecto.</p>
+        <a class="btn" href="/contacto/">Hablar con nuestro equipo</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section mist">
+    <div class="wrap">
+      <h2>Servicios comerciales</h2>
+      <div class="grid4">
+        {modules.map(([t, d]) => <article class="card"><div class="body"><h3>{t}</h3><p>{d}</p></div></article>)}
+      </div>
+    </div>
+  </section>
+
+  <!-- Enlace destacado a Nueva Construcción -->
+  <section class="section dark">
+    <div class="wrap">
+      <p class="kicker">NUEVA CONSTRUCCIÓN</p>
+      <h2>La pintura es parte del proceso. La coordinación hace la diferencia.</h2>
+      <p>Soluciones profesionales de pintura para proyectos inmobiliarios y edificios en construcción.</p>
+      <a class="btn primary" href="/comercial/nueva-construccion/">Conocer soluciones para nueva construcción</a>
+    </div>
+  </section>
+
+  <!-- Solo con casos reales y cifras autorizadas -->
+  <section class="section">
+    <div class="wrap">
+      <h2>Proyectos destacados</h2>
+      <div class="grid4">
+        <article class="card"><Photo name="bosco23" alt="Edificio Bosco 23 Avenida" /><div class="body"><h3>Bosco 23 Avenida</h3><p>Proyecto ejecutado por CertaPro desde su origen.</p></div></article>
+        <article class="card"><div class="body"><h3>Edificio La Herradura</h3><p>Proyecto ejecutado desde su origen.</p></div></article>
+      </div>
+      <p></p>
+      <a class="btn" href="/proyectos/">Ver todos los proyectos</a>
+    </div>
+  </section>
+
+  <section class="section mist">
+    <div class="wrap">
+      <h2>Hablemos de tu inmueble.</h2>
+      <p>Cuéntanos el tipo de inmueble, su ubicación y el alcance que tienes en mente.</p>
+      <a class="btn primary" href="/cotizar/?segmento=comercial">Cotizar proyecto comercial</a>
+    </div>
+  </section>
+
+</Base>

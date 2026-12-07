@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+const projects = [
+  { tipo: 'nueva-construccion', nombre: 'Bosco 23 Avenida', foto: 'bosco23', texto: 'Proyecto ejecutado por CertaPro desde su origen.' },
+  { tipo: 'nueva-construccion', nombre: 'Edificio La Herradura', foto: '', texto: 'Proyecto ejecutado desde su origen. Sin fotografía disponible para publicación.' },
+];
+const tipos = new Set(projects.map((p) => p.tipo));
+const filters = [['', 'Todos'], ['residencial', 'Residencial'], ['comercial', 'Comercial'], ['nueva-construccion', 'Nueva construcción']];
+---
+<Base title="Proyectos realizados | CertaPro Painters® Guatemala" description="Descubre los espacios intervenidos, el alcance de los trabajos y los resultados obtenidos.">
+  <section class="section">
+    <div class="wrap">
+      <p class="kicker">EXPERIENCIA EN GUATEMALA</p>
+      <h1>Nuestro trabajo habla por nosotros.</h1>
+      <p>Cada proyecto presenta retos propios. Descubre los espacios intervenidos, el alcance de los trabajos y los resultados obtenidos.</p>
+      {tipos.size > 1 && <div class="filters" role="group" aria-label="Filtrar proyectos">
+        {filters.map(([v, l]) => <button type="button" class="btn" data-filter={v}>{l}</button>)}
+      </div>}
+      <div class="grid4">
+        {projects.map((p) => (
+          <article class="card" data-tipo={p.tipo}>{p.foto && <Photo name={p.foto} alt={p.nombre} />}<div class="body"><h3>{p.nombre}</h3><p>{p.texto}</p></div></article>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .filters{margin:1.5rem 0}
+  .filters .btn[aria-pressed="true"]{background:var(--brand);border-color:var(--brand)}
+</style>
+
+<script>
+  const buttons = document.querySelectorAll('[data-filter]');
+  const cards = document.querySelectorAll('[data-tipo]');
+  function apply(v) {
+    cards.forEach((c) => (c.hidden = v !== '' && c.dataset.tipo !== v));
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === v)));
+  }
+  buttons.forEach((b) => b.addEventListener('click', () => apply(b.dataset.filter)));
+  if (buttons.length) apply(new URLSearchParams(location.search).get('tipo') || '');
+</script>

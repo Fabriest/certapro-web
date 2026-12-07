@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+const steps = [
+  ['Escuchamos tus necesidades', 'Conocemos tu proyecto y lo que esperas del resultado.'],
+  ['Evaluamos tu proyecto', 'Revisamos las superficies y las condiciones del lugar para definir los trabajos apropiados.'],
+  ['Preparamos una propuesta', 'Te presentamos el alcance de los trabajos y el sistema de pintura recomendado.'],
+  ['Ejecutamos los trabajos', 'Protegemos los espacios, preparamos las superficies y aplicamos con supervisión.'],
+  ['Revisamos y entregamos', 'Revisamos los trabajos antes de la entrega final.'],
+];
+const modules = [
+  ['Qué esperar como cliente', 'Comunicación clara desde el primer contacto hasta la entrega.'],
+  ['Preparación de espacios', 'Protegemos pisos, mobiliario y acabados antes de intervenir.'],
+  ['Supervisión', 'Seguimiento del trabajo en cada etapa de ejecución.'],
+  ['Cierre del proyecto', 'Revisión final y entrega de los trabajos.'],
+];
+---
+<Base title="Nuestro proceso | CertaPro Painters® Guatemala" description="Un proceso claro, de principio a fin.">
+  <section class="section">
+    <div class="wrap">
+      <p class="kicker">NUESTRO PROCESO</p>
+      <h1>Un proceso claro, de principio a fin.</h1>
+      <ol class="steps">{steps.map(([s, d]) => <li>{s}<p><small style="font-weight:400">{d}</small></p></li>)}</ol>
+    </div>
+  </section>
+  <section class="section mist">
+    <div class="wrap grid4">
+      {modules.map(([t, d]) => <article class="card"><div class="body"><h3>{t}</h3><p>{d}</p></div></article>)}
+    </div>
+  </section>
+  <section class="section dark">
+    <div class="wrap">
+      <h2>El siguiente paso comienza con una conversación.</h2>
+      <a class="btn primary" href="/cotizar/">Solicitar cotización</a>
+    </div>
+  </section>
+</Base>

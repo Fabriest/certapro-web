@@ -1,0 +1,60 @@
+---
+import Base from '../../layouts/Base.astro';
+import Photo from '../../components/Photo.astro';
+const blocks = [
+  ['PLANIFICACIÓN Y PROGRAMACIÓN', 'Cada frente de trabajo, en el momento adecuado.', 'Programación por niveles y sectores; coordinación con otros contratistas; estimación de cuadrillas, materiales y equipos; seguimiento al avance.'],
+  ['PROTECCIÓN', 'Cuidamos lo que otros ya construyeron.', 'Pisos, ventanería, puertas, carpintería, revestimientos y mobiliario fijo requieren atención especial durante la ejecución. Un buen contratista respeta el trabajo que otros ya terminaron.'],
+  ['CONTROL DE CALIDAD', 'La calidad no se improvisa al final de la obra.', 'Evaluación del sustrato, preparación de superficies, aplicación conforme a especificaciones y revisión por etapas.'],
+  ['ENTREGA FINAL', 'Los últimos detalles también cuentan.', 'Coordinamos retoques, observaciones y liberación progresiva de áreas según la programación del proyecto.'],
+];
+const steps = ['Evaluación inicial', 'Planificación', 'Protección', 'Ejecución', 'Entrega'];
+---
+<Base title="Pintura para nueva construcción en Guatemala | CertaPro Painters®" description="Soluciones profesionales de pintura para proyectos inmobiliarios y edificios en construcción, coordinadas con el cronograma de obra.">
+
+  <section class="page-hero">
+    <Photo name="bosco23" class="bg" label="[Foto de portada de obra: pendiente]" />
+    <div class="wrap copy">
+      <p class="kicker">NUEVA CONSTRUCCIÓN</p>
+      <h1>La pintura es parte del proceso. La coordinación hace la diferencia.</h1>
+      <p>Soluciones profesionales de pintura para proyectos inmobiliarios y edificios en construcción.</p>
+      <p>Organizamos los trabajos considerando cronogramas, disponibilidad de frentes y protección de los acabados instalados.</p>
+      <a class="btn primary" href="/cotizar/?segmento=nueva-construccion">Cotizar proyecto de construcción</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <div>
+        <p class="kicker">UN ALIADO EN LA ETAPA DE ACABADOS</p>
+        <h2>Entendemos que una obra no puede detenerse por la pintura.</h2>
+      </div>
+      <p>En las etapas finales, distintos contratistas comparten frentes y plazos. Nuestro enfoque comienza con la planificación y coordinación para contribuir al avance ordenado de la obra.</p>
+    </div>
+  </section>
+
+  {blocks.map(([k, h, p], i) => (
+    <section class={`section ${i % 2 === 0 ? 'mist' : ''}`}>
+      <div class={i === 0 ? 'wrap split' : 'wrap'}>
+        <div><p class="kicker">{k}</p><h2>{h}</h2><p>{p}</p></div>
+        {i === 0 && <Photo name="bosco23" alt="Edificio Bosco 23 Avenida" />}
+      </div>
+    </section>
+  ))}
+
+  <section class="section dark">
+    <div class="wrap">
+      <h2>Nuestra metodología</h2>
+      <ol class="steps">{steps.map((s) => <li>{s}</li>)}</ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <p class="kicker">HABLEMOS DE TU PRÓXIMA OBRA</p>
+      <h2>Planifiquemos juntos tu proyecto de pintura.</h2>
+      <p>Cuéntanos las características, las fechas estimadas y el alcance de tu construcción para coordinar una revisión comercial y técnica.</p>
+      <a class="btn primary" href="/cotizar/?segmento=nueva-construccion">Solicitar cotización de obra</a>
+    </div>
+  </section>
+
+</Base>

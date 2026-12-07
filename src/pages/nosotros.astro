@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+const modules = [
+  ['Desde 1998', 'Experiencia en pintura profesional en Guatemala.'],
+  ['Respaldo internacional', 'Somos parte de CertaPro Painters®, una marca internacional dedicada a servicios profesionales de pintura.'],
+  ['Atención local', 'Conocimiento del mercado y atención personalizada.'],
+  ['Cuidado de cada detalle', 'Planificamos, protegemos los espacios y cuidamos cada detalle.'],
+];
+---
+<Base title="Nosotros | CertaPro Painters® Guatemala" description="El respaldo de una marca internacional. La atención de un equipo local.">
+  <section class="section">
+    <div class="wrap">
+      <p class="kicker">QUIÉNES SOMOS</p>
+      <h1>El respaldo de una marca internacional. La atención de un equipo local.</h1>
+      <p>Somos parte de CertaPro Painters®, una marca internacional dedicada a servicios profesionales de pintura. En Guatemala combinamos su filosofía de servicio con conocimiento del mercado y atención personalizada.</p>
+      <Photo name="equipo" class="small" alt="Equipo de CertaPro Guatemala" />
+    </div>
+  </section>
+  <section class="section mist">
+    <div class="wrap grid4">
+      {modules.map(([t, d]) => <article class="card"><div class="body"><h3>{t}</h3><p>{d}</p></div></article>)}
+    </div>
+  </section>
+  <section class="section dark">
+    <div class="wrap">
+      <h2>Hablemos de tu proyecto.</h2>
+      <a class="btn primary" href="/cotizar/">Solicitar cotización</a>
+    </div>
+  </section>
+</Base>
