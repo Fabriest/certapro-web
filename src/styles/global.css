@@ -61,3 +61,5 @@ button.btn.primary{background:var(--brand);border-color:var(--brand);color:var(-
 .small{max-width:640px}
 .grid4+.btn,.grid2+.btn{margin-top:1.5rem}
 .page-hero h1{font-size:clamp(2.2rem,5vw,4rem)}
+/* Las etiquetas amarillas sobre la foto de portada se leían mal */
+.hero .kicker,.page-hero .kicker{display:none}

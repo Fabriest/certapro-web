@@ -16,6 +16,7 @@ const ld = Astro.url.pathname === '/' ? {
   telephone: '+502-8000-1917',
   email: 'ventas@certaproguatemala.com',
   areaServed: 'Guatemala',
+  logo: new URL('/img/logo.png', Astro.site).href,
 } : null;
 ---
 <!doctype html>
@@ -28,7 +29,7 @@ const ld = Astro.url.pathname === '/' ? {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <link rel="canonical" href={url} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.png" type="image/png" />
     <meta name="theme-color" content="#1f1f1f" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_GT" />
@@ -47,7 +48,7 @@ const ld = Astro.url.pathname === '/' ? {
       <div class="wrap bar">
         <a class="logo" href="/" aria-label="CertaPro Painters Guatemala, inicio">
           <!-- PLACEHOLDER: reemplazar por el SVG oficial de la franquicia -->
-          CertaPro Painters<sup>®</sup>
+          <img src="/img/logo.svg" alt="" width="43" height="34" /><span>CertaPro Painters<sup>®</sup></span>
         </a>
         <nav aria-label="Principal">
           <a href="/residencial/">Residencial</a>
@@ -82,7 +83,8 @@ const ld = Astro.url.pathname === '/' ? {
   .skip:focus{left:1rem;top:1rem;z-index:50;background:var(--brand);padding:.5rem 1rem;font-weight:700}
   .top{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
   .bar{display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap;padding-block:.75rem}
-  .logo{font:800 1.25rem var(--font-display);text-decoration:none;margin-right:auto}
+  .logo{font:800 1.25rem var(--font-display);text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:.6rem}
+  .logo img{height:34px;width:auto}
   .logo small{font-weight:700;color:#6b6a66}
   nav{display:flex;gap:1.25rem;align-items:center;overflow-x:auto}
   nav a{text-decoration:none;font-weight:600;white-space:nowrap}
@@ -93,5 +95,5 @@ const ld = Astro.url.pathname === '/' ? {
   .has-sub:hover .sub,.has-sub:focus-within .sub{display:block}
   .foot{background:var(--ink);color:#fff;padding:3rem 0}
   .foot p{margin:0 0 .5rem}
-  @media (max-width:900px){nav{order:3;width:100%}.sub{display:none!important}.bar{gap:.5rem 1rem;padding-block:.5rem}.logo{font-size:1.05rem}.cta{font-size:.72rem}}
+  @media (max-width:900px){.top{position:static}nav{order:3;width:100%}.sub{display:none!important}.bar{gap:.5rem 1rem;padding-block:.5rem}.logo{font-size:.95rem;gap:.4rem}.logo img{height:28px}.cta{font-size:.68rem}}
 </style>
